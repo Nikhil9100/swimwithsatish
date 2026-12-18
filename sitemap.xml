@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://swimwithsatish.vercel.app/</loc>
-    <lastmod>2026-07-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://swimwithsatish.vercel.app/trial/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/about/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/gallery/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/swimming-gear/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/online-coaching/</loc></url>
+  <url><loc>https://swimwithsatish.vercel.app/privacy/</loc></url>
 </urlset>
