@@ -32,6 +32,8 @@ if (inquiry) {
     const level = document.querySelector('#level').value;
     const batch = document.querySelector('#batch').value;
     const message = 'Hi Coach Satish, could you confirm trial dates and fees in Sigra? Level: ' + level + '. Batch: ' + batch + '.';
+    document.querySelector(".draft").hidden = false;
+    document.querySelector("#preview").textContent = message;
     document.querySelector('#send-inquiry').href = 'https://wa.me/919026354993?text=' + encodeURIComponent(message);
   }
   inquiry.addEventListener('change', updateInquiry);

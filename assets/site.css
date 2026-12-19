@@ -135,3 +135,40 @@ picture:after{background:linear-gradient(transparent 40%,var(--ink) 99%)}
 .coach img,.portrait{height:340px}
 }
 @media(max-width:370px){.brand{font-size:16px}.brand svg{width:25px}.bar .btn{padding:10px 7px}.lead .btn{width:100%}}
+
+/* Identity and interactive states */
+.brand{font:700 21px/1.1 DM,sans-serif;letter-spacing:-.8px;gap:11px}
+.brand b{color:var(--lime);font-weight:900}
+.bar nav a{padding:12px 0}
+.lane summary>svg{background:#e4eff7;border-radius:50%;padding:9px;width:42px;height:42px}
+.lane[open] summary>svg{background:var(--lime)}
+.lane[open]{background:#f1f7fb;box-shadow:0 0 0 1px #c4d3df inset;padding-inline:2%}
+.laneContent{padding-bottom:12px}
+.laneContent ul{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.laneContent li::marker{color:#036591}
+.draft{background:white;padding:18px;border-radius:12px;border-left:4px solid #09618d}
+.draft p{margin:6px 0 0;font-size:16px}
+.questions summary{list-style:none;display:flex;justify-content:space-between;gap:18px}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary:after{content:'+';font-size:24px;line-height:1}
+.questions [open] summary:after{content:'−'}
+.questions p{color:#314a63}
+::selection{background:#cbff45;color:#051935}
+@media(min-width:1001px) and (max-width:1150px){nav{gap:14px;font-size:14px}.bar .brand{font-size:18px}.bar .btn{padding-inline:12px}}
+@media(max-width:740px){
+ .bar .brand{font-size:17px;letter-spacing:-.65px;gap:7px}
+ .bar .brand img{width:35px;height:35px}
+ .bar .btn{font-size:13px;padding-inline:12px}
+ .bar{width:94%}
+ .laneContent ul{display:block}
+ .lane[open]{padding-inline:14px}
+ .controls{top:12px}
+}
+@media(max-width:375px){.bar .brand{font-size:15px}.bar .brand img{width:30px;height:30px}.bar .btn{font-size:12px;padding-inline:8px}.bar{gap:3px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes rise{from{translate:0 10px}to{translate:0}}
+ .hero h1,.intro h1{animation:rise .45s ease-out}
+ details[open]>.laneContent,.questions details[open] p,#mobileMenu.open{animation:rise .24s ease-out}
+ .btn,.btn svg,.facts svg,.lane summary svg,.brand img{transition:transform .22s ease,background .22s ease}
+ @media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover svg:last-child,.facts a:hover svg:last-child{transform:translate(2px,-2px)}.brand:hover img{transform:rotate(-6deg)}}
+}

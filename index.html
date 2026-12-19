@@ -12,107 +12,125 @@
 <meta content="https://swimwithsatish.vercel.app/" property="og:url"/>
 <meta content="Swimming Classes in Varanasi | Coach Satish Kumar" property="og:title"/>
 <meta content="Learn to swim at Sigra, Varanasi with NSNIS-certified Satish Kumar. Compare levels, check morning and evening batches, or ask about a trial." property="og:description"/>
-<meta content="https://swimwithsatish.vercel.app/assets/coach.webp" property="og:image"/>
+<meta content="https://swimwithsatish.vercel.app/assets/start.webp" property="og:image"/>
 <!-- Twitter -->
-<meta content="summary_large_image" property="twitter:card"/>
-<meta content="https://swimwithsatish.vercel.app/" property="twitter:url"/>
-<meta content="Swimming Classes in Varanasi | Coach Satish Kumar" property="twitter:title"/>
-<meta content="Learn to swim at Sigra, Varanasi with NSNIS-certified Satish Kumar. Compare levels, check morning and evening batches, or ask about a trial." property="twitter:description"/>
-<meta content="https://swimwithsatish.vercel.app/assets/coach.webp" property="twitter:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://swimwithsatish.vercel.app/" name="twitter:url"/>
+<meta content="Swimming Classes in Varanasi | Coach Satish Kumar" name="twitter:title"/>
+<meta content="Learn to swim at Sigra, Varanasi with NSNIS-certified Satish Kumar. Compare levels, check morning and evening batches, or ask about a trial." name="twitter:description"/>
+<meta content="https://swimwithsatish.vercel.app/assets/start.webp" name="twitter:image"/>
 <!-- Structured Data JSON-LD (SEO) -->
+
+<!-- Fonts -->
+<link href="/assets/swimmer.svg" rel="icon"/><link as="font" crossorigin="" href="/assets/anton.woff2" rel="preload" type="font/woff2"/><link href="/assets/site.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><meta content="#041831" name="theme-color"/><meta name="robots" content="max-image-preview:large"><meta property="og:site_name" content="Swim with Satish"><meta property="og:locale" content="en_IN">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "SportsActivityLocation",
-  "@id": "https://swimwithsatish.vercel.app/#sports-activity-location",
-  "name": "SwimWithSatish",
-  "description": "Premium swimming coaching programs in Varanasi and 1-on-1 Online Swimming Coach sessions worldwide, coached by NSNIS certified Satish Kumar.",
-  "url": "https://swimwithsatish.vercel.app/",
-  "logo": "https://swimwithsatish.vercel.app/assets/logo.webp",
-  "image": "https://swimwithsatish.vercel.app/assets/coach.webp",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Dr. Sampurnanand Sports Complex, Vidyapeeth Rd, Sigra",
-    "addressLocality": "Varanasi",
-    "addressRegion": "UP",
-    "addressCountry": "IN"
-  },
-  "telephone": "+919026354993",
-  "employee": {
-    "@type": "Person",
-    "@id": "https://swimwithsatish.vercel.app/#coach-satish",
-    "name": "Satish Kumar",
-    "jobTitle": "Head Swimming Coach",
-    "award": [
-      "Silver Medalist - 18th Sub-Junior National Aquatic Championship (2001)",
-      "UP State Open Aquatic Championship Medalist"
-    ],
-    "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Netaji Subhas National Institute of Sports (NSNIS)"
-    }
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Swimming Coaching Programs",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Goldfish (Beginner Swimming Class)",
-          "description": "Learn water adjustment, floating, kicking, and basic breathing mechanics."
-        }
+  "@graph": [
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://swimwithsatish.vercel.app/#sports-activity-location",
+      "name": "Swim with Satish",
+      "description": "Swimming lessons for children and competitive swimmers in Sigra, Varanasi, and individual online swimming coaching.",
+      "url": "https://swimwithsatish.vercel.app/",
+      "logo": "https://swimwithsatish.vercel.app/assets/swimmer.svg",
+      "image": "https://swimwithsatish.vercel.app/assets/coach.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Dr. Sampurnanand Sports Complex, Vidyapeeth Rd, Sigra",
+        "addressLocality": "Varanasi",
+        "addressRegion": "UP",
+        "addressCountry": "IN",
+        "postalCode": "221002"
       },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Mermaid (Intermediate Swimming Class)",
-          "description": "Perfect freestyle, backstroke, and breaststroke techniques."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Shark (Advanced Swimming Class)",
-          "description": "High-intensity training, speed drills, starts, turns, and endurance builders."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Online Swimming Coaching",
-          "description": "Live 1-on-1 video coaching calls, available to students anywhere."
+      "telephone": "+919026354993",
+      "employee": {
+        "@type": "Person",
+        "@id": "https://swimwithsatish.vercel.app/#coach-satish",
+        "name": "Satish Kumar",
+        "jobTitle": "Swimming Coach",
+        "award": [
+          "Silver Medalist - 18th Sub-Junior National Aquatic Championship (2001)",
+          "UP State Open Aquatic Championship Medalist"
+        ],
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Netaji Subhas National Institute of Sports (NSNIS)"
         },
-        "price": "99",
-        "priceCurrency": "INR",
-        "availableAtOrFrom": {
-          "@type": "Place",
-          "name": "Remote / Online"
-        }
+        "url": "https://swimwithsatish.vercel.app/about/",
+        "image": "https://swimwithsatish.vercel.app/assets/satish.webp"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Swimming Coaching Programs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Goldfish (Beginner Swimming Class)",
+              "description": "Learn water adjustment, floating, kicking, and basic breathing mechanics."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mermaid (Intermediate Swimming Class)",
+              "description": "Perfect freestyle, backstroke, and breaststroke techniques."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Shark (Advanced Swimming Class)",
+              "description": "High-intensity training, speed drills, starts, turns, and endurance builders."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Online Swimming Coaching",
+              "description": "Live 1-on-1 video coaching calls, available to students anywhere."
+            },
+            "price": "99",
+            "priceCurrency": "INR",
+            "availableAtOrFrom": {
+              "@type": "Place",
+              "name": "Remote / Online"
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.instagram.com/swimmersatish/"
+      ],
+      "email": "swimmingcoachsatish@gmail.com"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Swim with Satish",
+      "url": "https://swimwithsatish.vercel.app/",
+      "publisher": {
+        "@id": "https://swimwithsatish.vercel.app/#sports-activity-location"
       }
-    ]
-  },
-  "sameAs": [
-    "https://www.instagram.com/swimmersatish/"
+    }
   ]
 }</script>
-<!-- Fonts -->
-<link href="/assets/logo.webp" rel="icon"/><link as="font" crossorigin="" href="/assets/anton.woff2" rel="preload" type="font/woff2"/><link href="/assets/site.css" rel="stylesheet"/><script defer="" src="/assets/site.js"></script><meta content="#041831" name="theme-color"/></head>
+</head>
 <body class="home"><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 58 40" width="50" height="36" fill="currentColor"><circle cx="43" cy="14" r="6"/><path d="M3 24 24 6Q27 3 31 5l10 5-5 5-8-3-6 7 12 4Q42 27 51 20l6 4Q46 35 31 30L17 26Q10 24 2 30ZM1 34Q11 27 24 32T51 32Q44 42 26 38T1 39Z"/></svg><span>Swim<span>With</span>Satish</span></a><nav aria-label="Main"><a aria-current="page" href="/">Home</a><a href="/#courses">Classes</a><a href="/about/">Coach</a><a href="/online-coaching/">Online coaching</a><a href="/gallery/">Gallery</a><a href="/#location">Location</a></nav><a class="btn" href="/trial/">Ask about a trial <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" id="hamburger"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/swimmer.svg" width="46" height="46" alt=""><span>Swim with <b>Satish</b></span></a><nav aria-label="Main"><a aria-current="page" href="/">Home</a><a href="/#courses">Classes</a><a href="/about/">Coach</a><a href="/online-coaching/">Online coaching</a><a href="/gallery/">Gallery</a><a href="/#location">Location</a></nav><a class="btn" href="/trial/">Ask about a trial <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" id="hamburger"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div>
 <nav id="mobileMenu" aria-label="Mobile"><a aria-current="page" href="/">Home</a><a href="/#courses">Classes</a><a href="/about/">Coach</a><a href="/online-coaching/">Online coaching</a><a href="/gallery/">Gallery</a><a href="/#location">Location</a><a href="/swimming-gear/">Gear guide</a><a href="tel:+919026354993">Call coach</a></nav></header>
 <noscript><style>#hamburger{display:none}@media(max-width:1000px){#mobileMenu{display:flex;position:static;flex-wrap:wrap}header{position:relative!important}}</style></noscript>
 <main id="main"><section class="hero" aria-label="Swimming classes in Varanasi">
 <picture><source media="(max-width:650px)" srcset="/assets/start-small.webp"><img fetchpriority="high" src="/assets/start.webp" alt="" id="action"></picture>
 <div class="wrap lead">
 <h1>Swim with<br><em>Satish</em></h1>
-<p>Swimming classes in Varanasi with NSNIS-certified coach Satish Kumar. From first strokes to competitive racing.</p>
+<p>Swimming classes in Sigra, Varanasi. Learn the basics or train for competition with NSNIS-certified coach Satish Kumar.</p>
 <div class="actions"><a class="btn" href="#courses">Explore classes <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="btn clear" href="https://wa.me/919026354993"><svg aria-hidden="true" height="21" viewbox="0 0 24 24" width="21"><path d="M12.01 2.011a10 10 0 0 0-8.52 15.27L2 22l4.89-1.45a9.97 9.97 0 0 0 5.12 1.41h.01a10 10 0 0 0 10-10 10 10 0 0 0-10-9.95zm0 18.04c-1.61 0-3.19-.42-4.57-1.22l-.33-.2-3.41 1.01 1.03-3.32-.21-.35a8.1 8.1 0 0 1-1.27-4.43 8.17 8.17 0 0 1 8.17-8.17 8.17 8.17 0 0 1 8.17 8.16 8.17 8.17 0 0 1-8.17 8.16zm4.49-6.15c-.25-.12-1.47-.73-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.15.16-.29.18-.54.06a6.83 6.83 0 0 1-2.02-1.25 7.54 7.54 0 0 1-1.4-1.74c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.23.25-.86.84-.86 2.05s.89 2.38 1.01 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"></path></svg>WhatsApp coach</a></div>
 </div>
-<div class="wrap controls" hidden><span id="count" aria-live="polite">01 / 03</span><button aria-label="Previous photo" id="prev"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button aria-label="Next photo" id="next"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></section><div class="info"><div class="wrap facts"><a href="#location"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><strong>Sigra, Varanasi</strong>Dr. Sampurnanand Sports Complex</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#location"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span><strong>Batch timings</strong>6–9 am &amp; 6–9 pm</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/online-coaching/"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l7-4v12l-7-4"/></svg><span><strong>Online coaching</strong>₹99 for a 1-hour session</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><section class="wrap block" id="courses"><div class="row"><h2>Find your class</h2><div><label for="finder">Swimmer’s level</label><select id="finder">
+<div class="wrap controls" hidden><span id="count" aria-live="polite">01 / 03</span><button aria-label="Previous photo" id="prev"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button aria-label="Next photo" id="next"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></section><div class="info"><div class="wrap facts"><a href="#location"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><strong>Sigra, Varanasi</strong>Dr. Sampurnanand Sports Complex</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#location"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span><strong>Batch timings</strong>6–9 am &amp; 6–9 pm</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/online-coaching/"><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l7-4v12l-7-4"/></svg><span><strong>Online coaching</strong>₹99 for a 1-hour session</span><svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><section class="wrap block" id="courses"><div class="row"><h2>Find your class</h2><div><label for="finder">Swimmer’s level</label><select id="finder" aria-controls="match">
 <option>Show all classes</option>
 <option>Beginner aged 4–10</option>
 <option>Swimmer aged 11–13</option>
@@ -147,4 +165,4 @@
 <li>Personalized race plans</li>
 <li>1-on-1 coaching sessions</li>
 </ul><div class="actions"><a class="btn" href="/trial/?level=6">Check fees &amp; trial dates <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSehKrCa5zBiFYLDIyo6SKt9RRJe0oMbznnv8WqTDOLukApLOQ/viewform">Register for Shark ↗</a></div></div></details></div><p class="help">Adult beginner, aged 11–13 or unsure where to start? <a id="placement" href="/trial/">Ask Satish about placement →</a></p></section><div class="coach"><div class="wrap split"><img src="/assets/satish.webp" alt="Satish Kumar at the pool" loading="lazy"><div><h2>Meet coach Satish</h2><p>Satish Kumar has taught more than 500 swimmers over 16 years. A national silver medallist in breaststroke, he coaches beginners and competitive swimmers at Dr. Sampurnanand Sports Complex in Sigra.</p><a class="link" href="/about/">Coaching experience and medals →</a></div></div></div><section class="wrap block"><h2>From our swimmers</h2><div class="reviews"><blockquote>“My daughter was terrified of water before joining SwimWithSatish. Within 3 months she was swimming independently. Coach Satish's patience and encouraging style made all the difference.”<cite>Priya Sharma<small>Parent — Goldfish Batch</small></cite></blockquote><blockquote>“Coach Satish's technique analysis transformed my breaststroke. I shaved 8 seconds off my 100m time in just 2 months of training with him. Incredible expertise.”<cite>Arjun Mishra<small>Competitive Swimmer — Shark Batch</small></cite></blockquote><blockquote>“I joined online coaching from Lucknow. The video analysis sessions are incredibly detailed. Coach Satish spots things I never noticed. Highly recommend for serious swimmers.”<cite>Ritu Agarwal<small>Online Coaching Student</small></cite></blockquote></div></section><section id="location"><div class="wrap block split"><div><h2>Visit the pool</h2><h3>Dr. Sampurnanand Sports Complex</h3><p>Vidyapeeth Road, Sigra, Varanasi 221002</p><p>Morning batches · 6:00–9:00 am<br>Evening batches · 6:00–9:00 pm</p><div class="actions"><a class="btn" href="https://maps.app.goo.gl/yQ1XFxDh6DG2dW5t6">Get directions <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="link" href="tel:+919026354993">Call the coach</a></div><a class="link visit" href="mailto:swimmingcoachsatish@gmail.com?subject=Pool%20Visit%20Inquiry">Arrange a pool visit</a></div><iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.94444!2d82.9873196!3d25.315203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e2dfb980cd5d9%3A0xfe6a0af63788ce06!2sDr%20Sampurnanand%20Sports%20Complex!5e0!3m2!1sen!2sin!4v1715850000000!5m2!1sen!2sin" title="Dr. Sampurnanand Sports Complex, Sigra">
-</iframe></div></section><section id="faq" class="wrap block split"><h2>Common questions</h2><div class="questions"><details><summary>Where are classes held?</summary><p>Dr. Sampurnanand Sports Complex, Vidyapeeth Road, Sigra, Varanasi. Morning batches run between 6 and 9 am and evening batches between 6 and 9 pm.</p></details><details><summary>What are the fees and trial options?</summary><p>Fees vary by program. <a href="/trial/">Ask Satish for current rates and trial availability</a> before registering.</p></details><details><summary>Who teaches the classes?</summary><p>Satish Kumar is an NSNIS-certified swimming coach with over 16 years of coaching experience.</p></details><details><summary>Which ages can join?</summary><p>Goldfish is for ages 4–10, Mermaid for 14–18 and Shark for competitive swimmers aged 14 and up. Contact Satish for other ages or adult beginner options.</p></details><details><summary>Can I train online?</summary><p>Yes. A one-hour Google Meet session costs ₹99. Confirm availability before paying.</p></details><details><summary>How do I reschedule or cancel?</summary><p><a href="https://wa.me/919026354993">Contact Satish</a> for rescheduling and refund terms before making a payment.</p></details></div></section><div class="band"><div class="wrap row"><h2>Ready for a swim?</h2><a class="btn" href="/trial/">Ask about a trial <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></main><footer><div class="wrap foot"><div><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 58 40" width="50" height="36" fill="currentColor"><circle cx="43" cy="14" r="6"/><path d="M3 24 24 6Q27 3 31 5l10 5-5 5-8-3-6 7 12 4Q42 27 51 20l6 4Q46 35 31 30L17 26Q10 24 2 30ZM1 34Q11 27 24 32T51 32Q44 42 26 38T1 39Z"/></svg><span>Swim<span>With</span>Satish</span></a><p>Dr. Sampurnanand Sports Complex<br>Sigra, Varanasi, Uttar Pradesh</p></div><div><strong>Explore</strong><a href="/#courses">Swimming classes</a><a href="/online-coaching/">Online coaching</a><a href="/swimming-gear/">Gear guide</a><a href="/gallery/">Gallery</a></div><div><strong>Contact Satish</strong><a href="tel:+919026354993">+91 90263 54993</a><a href="mailto:swimmingcoachsatish@gmail.com">swimmingcoachsatish@gmail.com</a><a href="https://wa.me/919026354993">WhatsApp ↗</a><a href="https://www.instagram.com/swimmersatish/">Instagram ↗</a></div></div><div class="wrap legal">© 2026 SwimWithSatish · Designed by Stavix <a href="/privacy/">Privacy</a></div></footer></body></html>
+</iframe></div></section><section id="faq" class="wrap block split"><h2>Swimming class FAQs</h2><div class="questions"><details open><summary>Where and when are swimming classes in Varanasi?</summary><p>Dr. Sampurnanand Sports Complex, Vidyapeeth Road, Sigra, Varanasi. Morning batches run between 6 and 9 am and evening batches between 6 and 9 pm.</p></details><details><summary>How much do swimming lessons cost?</summary><p>Pool fees vary by class. Online coaching costs ₹99 for 60 minutes. <a href="/trial/">Ask Satish for current rates and trial availability</a> before registering.</p></details><details><summary>Who teaches the classes?</summary><p>Satish Kumar is an NSNIS-certified swimming coach with over 16 years of coaching experience.</p></details><details><summary>Which ages can join?</summary><p>Goldfish is for ages 4–10, Mermaid for 14–18 and Shark for competitive swimmers aged 14 and up. Contact Satish for other ages or adult beginner options.</p></details><details><summary>Can adult beginners join?</summary><p>Adult beginners can <a href="/trial/?level=4">request a placement check</a>. Shark is for competitive swimmers. Confirm the right group and fee with Satish before enrolling.</p></details><details><summary>Can I train online?</summary><p>Yes. A one-hour Google Meet session costs ₹99. Confirm availability before paying.</p></details><details><summary>How do I reschedule or cancel?</summary><p><a href="https://wa.me/919026354993">Contact Satish</a> for rescheduling and refund terms before making a payment.</p></details></div></section><div class="band"><div class="wrap row"><h2>Ready for a swim?</h2><a class="btn" href="/trial/">Ask about a trial <svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></main><footer><div class="wrap foot"><div><a class="brand" href="/"><img src="/assets/swimmer.svg" width="46" height="46" alt=""><span>Swim with <b>Satish</b></span></a><p>Dr. Sampurnanand Sports Complex<br>Sigra, Varanasi, Uttar Pradesh</p></div><div><strong>Explore</strong><a href="/#courses">Swimming classes</a><a href="/online-coaching/">Online coaching</a><a href="/swimming-gear/">Gear guide</a><a href="/gallery/">Gallery</a></div><div><strong>Contact Satish</strong><a href="tel:+919026354993">+91 90263 54993</a><a href="mailto:swimmingcoachsatish@gmail.com">swimmingcoachsatish@gmail.com</a><a href="https://wa.me/919026354993">WhatsApp ↗</a><a href="https://www.instagram.com/swimmersatish/">Instagram ↗</a></div></div><div class="wrap legal">© 2026 SwimWithSatish · Designed by Stavix <a href="/privacy/">Privacy</a></div></footer></body></html>
