@@ -172,3 +172,9 @@ picture:after{background:linear-gradient(transparent 40%,var(--ink) 99%)}
  .btn,.btn svg,.facts svg,.lane summary svg,.brand img{transition:transform .22s ease,background .22s ease}
  @media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover svg:last-child,.facts a:hover svg:last-child{transform:translate(2px,-2px)}.brand:hover img{transform:rotate(-6deg)}}
 }
+
+/* Keep gallery labels visible below each photo and player. */
+.photos a{display:block}
+.photos figcaption,.clips figcaption{padding:12px 0 6px;font-size:clamp(15px,1.3vw,19px);font-weight:700;line-height:1.35}
+.photos,.clips{row-gap:24px}
+@media(max-width:740px){.photos,.clips{row-gap:14px}}
