@@ -32,3 +32,13 @@ dialog::backdrop{background:#02162cb5}
 .academy button[aria-pressed=true]{background:var(--ink);color:white}
 .academy .wide{overflow-wrap:anywhere}
 .academy button:disabled{opacity:.65;cursor:wait}
+#checkout{max-width:560px}
+#checkout canvas{display:block;margin:auto;max-width:100%;height:auto!important}
+#checkout h2{margin-top:20px}
+#checkout strong{display:block;font-size:21px}
+#paymentBody img{display:block;max-width:100%;max-height:50vh;margin:18px auto}
+#paymentBody h2{margin:16px 0}
+#warning{color:#932b12}
+#paymentDialog{max-width:580px}
+#paymentDialog .btn{margin-top:0}
+@media(max-width:650px){.academy .tabs{display:grid;grid-template-columns:1fr 1fr}}

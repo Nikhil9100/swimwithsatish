@@ -1,7 +1,7 @@
 const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1cml6bWpzZHRwbnlncnphdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTY4ODYsImV4cCI6MjExMzIzMjg4Nn0.IWtmZxWMB2Ptwhg_rlWIjkfIxulmy17JytJeG3Z5XWQ';
 (()=>{
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let token='', students=[], fees=[], marks=[], tab='Students', selected, timer
+let token='', queue=[], students=[], fees=[], marks=[], tab='Students', selected, timer
 const root='https://xurizmjsdtpnygrzaufc.supabase.co/'
 async function api(path,data,method=data?'POST':'GET'){
  const res=await fetch(root+path,{method,cache:'no-store',headers:{apikey:key,Authorization:'Bearer '+(token||key),'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:data?JSON.stringify(data):undefined})
@@ -35,7 +35,7 @@ function fields(s={}){
  f.batch.options[2].hidden=!online
  f.batch.disabled=online
  $('hint').textContent=online?'₹99 per hour. Confirm your time and payment with Satish before registering.':'Morning 6–9 am · Evening 6–9 pm. Choose Placement if unsure of your group.'
- $('noteLabel').textContent=online?'City or time zone, UPI transaction reference and coaching goal (never enter a PIN or OTP)':'Swimming experience or questions (optional)'
+ $('noteLabel').textContent=online?'City or time zone and coaching goal (never enter a PIN or OTP)':'Swimming experience or questions (optional)'
  f.notes.required=online
  f.name.setCustomValidity(f.name.value.trim().length<2?'Enter the full name.':'')
  const age=+f.age.value, range={Goldfish:[4,10],Mermaid:[14,18],Shark:[14,100]}[f.program.value]
@@ -51,6 +51,45 @@ function details(form){
  if(+obj.age>=18)obj.guardian=''
  return obj
 }
+const rpc=(name,args={})=>api('rest/v1/rpc/'+name,args)
+if($('checkout')){
+ const t=location.hash.slice(1), box=$('checkout')
+ rpc('checkout',{t}).then(async order=>{
+  if(!order)throw Error()
+  const {state,amount,program,payee,vpa}=order
+  if(state==='Pending'||state==='Approved'){
+   box.innerHTML='<h1>'+(state==='Pending'?'Awaiting verification':'Payment approved')+'</h1><p>'+esc(program)+' · ₹'+amount+'</p><p>Keep this private link to check your status. Do not pay again.</p><a href="/">Return home</a>'
+   return
+  }
+  const link='upi://pay?pa='+encodeURIComponent(vpa)+'&pn='+encodeURIComponent(payee)+'&am='+Number(amount).toFixed(2)+'&cu=INR&tn=Swim%20'+encodeURIComponent(program)
+  box.innerHTML=`<h1>${esc(program)} · ₹${amount}</h1>
+  <p>Registration received. Save this private page to return after payment.</p>
+  ${state==='Rejected'?'<p>Proof declined. Confirm with Satish before making any further payment.</p>':`<canvas id="qr" aria-label="Scan to pay with UPI"></canvas>
+  <strong>${esc(payee)}</strong>${esc(vpa)}<p>Check the recipient and amount in your UPI app before paying. If you already paid, skip to uploading proof.</p>
+  <a class="btn" href="${esc(link)}">Open UPI app</a>`}
+  <form id="proof"><h2>Send payment proof</h2><label>UPI reference or transaction ID<input required name="ref" pattern="[A-Za-z0-9]{8,40}" title="Enter 8–40 letters or digits" autocomplete="off"></label>
+  <label>Receipt screenshot (PNG, JPEG or WebP, up to 8 MB)<input required type="file" name="receipt" accept="image/png,image/jpeg,image/webp"></label>
+  <small>Show the amount, date, recipient and reference. Hide balances and unrelated details. Never share your PIN.</small><button class="btn">Submit for verification</button></form>`
+  if($('qr'))await window.drawQR($('qr'),link,{width:245,margin:4})
+  $('proof').onsubmit=async event=>{
+   event.preventDefault()
+   const form=event.currentTarget,file=form.elements.receipt.files[0],button=form.querySelector('button')
+   if(file.size>8388608||!['image/jpeg','image/png','image/webp'].includes(file.type))return notice('Choose a PNG, JPEG or WebP under 8 MB.')
+   button.disabled=true
+   try{
+    const img=await createImageBitmap(file),canvas=document.createElement('canvas')
+    const scale=Math.min(1,1800/Math.max(img.width,img.height))
+    canvas.width=img.width*scale;canvas.height=img.height*scale
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+    img.close()
+    const jpeg=canvas.toDataURL('image/jpeg',.83).split(',')[1]
+    await rpc('send_proof',{t,ref:form.elements.ref.value.toUpperCase(),jpeg})
+    location.reload()
+   }catch{button.disabled=false;notice('Unable to confirm upload. Refresh to check status before retrying. Do not pay twice.')}
+  }
+ }).catch(()=>{box.innerHTML='<h1>Payment unavailable</h1><p>Open the private link from registration or <a href="https://wa.me/919026354993">contact Satish</a>. Do not pay again.</p>'})
+ return
+}
 if($('signup')){
  const program=new URLSearchParams(location.search).get('course')
  fields({program:courses.includes(program)?program:'Placement'})
@@ -58,7 +97,8 @@ if($('signup')){
  e.preventDefault();const form=e.currentTarget,d=details(form)
  form.querySelector('button').disabled=true
  try{
- await api('rest/v1/rpc/apply_student',{n:d.name,a:+d.age,g:d.guardian,p:d.phone,e:d.email,c:d.program,b:d.batch,info:d.notes})
+ const ticket=await api('rest/v1/rpc/enroll',{n:d.name,a:+d.age,g:d.guardian,p:d.phone,e:d.email,c:d.program,b:d.batch,info:d.notes})
+ if(ticket){location.assign('/payment/#'+ticket);return}
  document.querySelector('.registration').innerHTML='<h1>Request received</h1><p>Thank you, '+esc(d.name)+'. Satish will review your registration. If you already registered for this programme, your original request remains on file. Contact the coach for changes or confirmation.</p><a class="btn" href="https://wa.me/919026354993">Contact Satish</a><p><a href="/">Return home</a></p>'
  notice();window.scrollTo(0,0)
  }catch{notice('Could not submit. Check your details and connection, then try again.');form.querySelector('button').disabled=false}
@@ -80,8 +120,48 @@ async function all(table){
  if(rows.length<500)return result
  }
 }
+const dialog=$('paymentDialog'),body=$('paymentBody')
+$('dismiss').onclick=()=>dialog.close()
+dialog.onclose=()=>{body.replaceChildren();$('warning').textContent=''}
+function payments(rows){
+ const visible=queue.filter(q=>rows.some(s=>s.id===q.student))
+ $('list').innerHTML='<div class="row"><h2>Payment review</h2><button id="rates">UPI settings</button></div><p>Verify the credit in your bank account before approval. Screenshots alone are not confirmation.</p>'+visible.map(q=>{
+ const s=rows.find(x=>x.id===q.student)
+ return '<div class="record"><div><b>'+esc(s.name)+' · ₹'+q.amount+'</b>'+esc(q.program)+' · '+esc(q.state)+'<small>'+esc(q.utr)+'</small></div><button data-proof="'+q.id+'">Review proof</button></div>'
+ }).join('')+(visible.length?'':'<p>No matching receipts.</p>')
+ $('rates').onclick=async()=>{
+  try{
+   const list=await rpc('coach_rates')
+   body.innerHTML=`<h2>UPI settings</h2><form id="ratesForm"><label>UPI ID<input required name="vpa" value="${esc(list[0]?.vpa)}"></label><label>Account holder name<input name="payee" required maxlength="80" value="${esc(list[0]?.payee)}"></label><p>Enter the total due at registration, including joining fees. Leave blank to skip checkout. Changes apply to new registrations only.</p>${courses.filter(c=>c!=='Placement').map(c=>'<label>'+c+' (₹)<input type="number" min="1" max="9999999" step=".01" name="'+c+'" value="'+(list.find(r=>r.program===c)?.amount??'')+'"></label>').join('')}<label><input required type="checkbox"> I verified this UPI account and these fees.</label><button class="btn">Save payment settings</button></form>`
+   dialog.showModal()
+   $('ratesForm').onsubmit=async e=>{
+    e.preventDefault()
+    try{await rpc('coach_rates',{settings:Object.fromEntries(new FormData(e.target))});dialog.close();notice('Settings saved for new registrations.',true)}
+    catch{$('warning').textContent='Check your UPI ID, payee and fees.'}
+   }
+  }catch{notice('Could not load payment settings.')}
+ }
+ for(const button of $('list').querySelectorAll('[data-proof]'))button.onclick=async()=>{
+  const pid=button.dataset.proof,q=visible.find(x=>x.id===pid)
+  try{
+   const image=await rpc('view_proof',{pid})
+   if(!image)throw Error()
+   body.innerHTML='<h2>'+esc(rows.find(s=>s.id===q.student).name)+' · ₹'+q.amount+'</h2><p>'+esc(q.vpa)+'<br>Reference '+esc(q.utr)+'<br>Submitted '+new Date(q.submitted).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST</p><img alt="Uploaded payment receipt">'+(q.state==='Pending'?'<label><input id="checked" type="checkbox"> I matched the amount and reference to the bank credit. Approval records this payment in the submission month.</label><div class="tools"><button class="btn" id="approve">Approve</button><button id="reject">Reject proof</button></div>':esc(q.state))
+   body.querySelector('img').src='data:image/jpeg;base64,'+image
+   dialog.showModal()
+   if(q.state!=='Pending')return
+   for(const choice of ['approve','reject'])$(choice).onclick=async()=>{
+    const approve=choice==='approve'
+    if(approve&&!$('checked').checked){$('warning').textContent='Verify the bank credit first.';return}
+    if(!approve&&!confirm('Reject this proof and allow resubmission?'))return
+    try{await rpc('review_payment',{pid,approve});dialog.close();await refresh();notice('Review saved.',true)}
+    catch{$('warning').textContent='Refresh and check for an existing payment, duplicate reference or fee mismatch.'}
+   }
+  }catch{notice('Unable to load receipt.')}
+ }
+}
 async function refresh(){
- ;[students,fees,marks]=await Promise.all(['students','fees','attendance'].map(all))
+ ;[students,fees,marks,queue]=await Promise.all(['students','fees','attendance'].map(all).concat(rpc('payment_queue')))
  draw()
 }
 function draw(){
@@ -91,6 +171,7 @@ function draw(){
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
  $('when').hidden=tab!=='Attendance';$('monthly').hidden=tab!=='Fees'
  const rows=students.filter(s=>(!$('filter').value||s.status===$('filter').value)&&(!$('group').value||s.batch===$('group').value)&&[s.name,s.email,s.phone,s.program,s.guardian].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))
+ if(tab==='Payments')return payments(rows)
  $('list').innerHTML=rows.map(s=>{
  const f=fee(s.id),m=marked(s.id)
  const label=tab==='Fees'?(f?money(f.paid)+' paid · '+money(f.due-f.paid)+' due':'Fee not set'):tab==='Attendance'?m||'Unmarked':esc(s.phone)
