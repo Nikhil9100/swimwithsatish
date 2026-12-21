@@ -1,6 +1,7 @@
 const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1cml6bWpzZHRwbnlncnphdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTY4ODYsImV4cCI6MjExMzIzMjg4Nn0.IWtmZxWMB2Ptwhg_rlWIjkfIxulmy17JytJeG3Z5XWQ';
 (()=>{
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let progress=[],updates=[]
 let token='', queue=[], students=[], fees=[], marks=[], tab='Students', selected, timer
 const root='https://xurizmjsdtpnygrzaufc.supabase.co/'
 async function api(path,data,method=data?'POST':'GET'){
@@ -160,8 +161,80 @@ function payments(rows){
   }catch{notice('Unable to load receipt.')}
  }
 }
+function offset(day,n){
+ const d=new Date(day+'T00:00:00Z')
+ d.setUTCDate(d.getUTCDate()+n)
+ return d.toISOString().slice(0,10)
+}
+function week(){
+ const day=$('day').value||today
+ const start=offset(day,-((new Date(day).getUTCDay()+6)%7))
+ return [start,offset(start,6)]
+}
+function shortDate(day){return new Date(day).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}
+function report(s){
+ const [start,end]=week()
+ const inside=r=>r.student===s.id&&r.day>=start&&r.day<=end
+ const notes=progress.filter(inside).reverse()
+ const attendance=marks.filter(inside)
+ const sent=updates.some(r=>r.student===s.id&&r.day===start)
+ const range=shortDate(start)+' – '+shortDate(end)
+ const goal=notes.at(-1)?.goal
+ const lines=['Hello '+(s.guardian||s.name)+',','Swimming update for '+s.name+' · '+range]
+ if(attendance.length)lines.push('Attendance: '+['Present','Absent','Excused'].map(m=>attendance.filter(r=>r.mark===m).length+' '+m.toLowerCase()).join(', ')+'.')
+ for(const r of notes)lines.push(shortDate(r.day)+' · '+r.skill+': '+r.observation)
+ if(goal)lines.push('Next goal: '+goal)
+ lines.push('Coach Satish')
+ return {sent,range,start,notes,text:lines.join('\n\n')}
+}
+function preview(s){
+ const r=report(s)
+ $('recipient').textContent=(s.guardian||s.name)+' · '+s.name
+ $('destination').value=s.phone.length===10?'91'+s.phone:s.phone
+ $('draft').value=r.text
+ $('confirmed').checked=false
+ $('share').showModal()
+}
+$('cancelShare').onclick=()=>$('share').close()
+$('compose').onsubmit=e=>{
+ e.preventDefault()
+ const phone=$('destination').value.replace(/^\+/,'')
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent($('draft').value),'_blank','noopener,noreferrer')
+ $('share').close()
+ notice('After sending in WhatsApp, return here and mark the update sent.',true)
+}
+async function sessionAction(s,action){
+ const day=$('day').value
+ if(!day||day>today)return notice('Select today or an earlier date.')
+ if(tab==='Progress'){
+  const entry=progress.find(x=>x.day===day&&x.student===s.id)
+  const history=progress.filter(x=>x.student===s.id).map(x=>'<li>'+x.day+' · '+esc(x.skill)+' — '+esc(x.observation)+' '+esc(x.goal)+'</li>').join('')
+  open(s.name,'<strong class="wide">'+day+' · Shared in the weekly update</strong><label class="wide">Skill practised<input required name="skill" maxlength="70" placeholder="Freestyle breathing" value="'+esc(entry?.skill)+'"></label><label class="wide">What did the swimmer achieve?<textarea required name="observation" rows="3" maxlength="400" placeholder="Swam 25 m with steady breathing.">'+esc(entry?.observation)+'</textarea></label><label class="wide">Next goal (optional)<input name="goal" maxlength="200" value="'+esc(entry?.goal)+'"></label><details class="wide"><summary>Progress history</summary><ul>'+(history||'<li>No entries yet</li>')+'</ul></details>')
+ }else if(action==='Review message')preview(s)
+ else{
+  const r=report(s)
+  try{
+   if(r.sent)await api('rest/v1/weekly_updates?student=eq.'+s.id+'&day=eq.'+r.start,undefined,'DELETE')
+   else await api('rest/v1/weekly_updates',{student:s.id,day:r.start})
+   await refresh();notice(r.sent?'Marked unsent.':'Marked sent.',true)
+  }catch{notice('Refresh to verify the weekly status.')}
+ }
+}
+function sessionRows(rows){
+ const day=$('day').value
+ if(!day||day>today){$('list').textContent='Choose today or an earlier date.';return}
+ const weekly=tab==='Weekly'
+ const [start,end]=week()
+ const count=rows.filter(s=>report(s).sent).length
+ $('list').innerHTML=(weekly?'<p><strong>'+shortDate(start)+' – '+shortDate(end)+'</strong> · '+count+' of '+rows.length+' marked sent</p><p>Choose any date in the week. Review each draft, send in WhatsApp, then mark it sent here.</p>':'<p>Save one progress note per swimmer per day. Only include details suitable for the family.</p>')+rows.map(s=>{
+  const r=report(s),entry=r.notes.find(x=>x.day===day)
+  const actions=weekly?[...(r.notes.length?['Review message']:[]),...(r.sent?['Undo sent']:r.notes.length?['Mark sent']:[])]:[entry?'Edit progress':'Add progress']
+  const label=weekly?(r.sent?'Sent':r.notes.length?'Ready to review':'Add progress first'):(entry?esc(entry.skill):'No entry')
+  return '<div class="record"><div><b>'+esc(s.name)+'</b><small>'+esc(s.program)+' · '+esc(s.batch)+'</small></div><span>'+label+'</span><div class="tools">'+actions.map(a=>'<button data-id="'+s.id+'">'+a+'</button>').join('')+'</div></div>'
+ }).join('')+(rows.length?'':'<p>No matching students.</p>')
+}
 async function refresh(){
- ;[students,fees,marks,queue]=await Promise.all(['students','fees','attendance'].map(all).concat(rpc('payment_queue')))
+ ;[students,fees,marks,progress,updates,queue]=await Promise.all(['students','fees','attendance','progress','weekly_updates'].map(all).concat(rpc('payment_queue')))
  draw()
 }
 function draw(){
@@ -169,8 +242,9 @@ function draw(){
  const stats=[['Active students',students.filter(x=>x.status==='Active').length],['Pending review',students.filter(x=>x.status==='Pending').length],['Collected · '+$('month').value,money(monthly.reduce((n,x)=>n+Number(x.paid),0))],['Outstanding',money(monthly.reduce((n,x)=>n+x.due-x.paid,0))]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
- $('when').hidden=tab!=='Attendance';$('monthly').hidden=tab!=='Fees'
+ $('when').hidden=!['Attendance','Progress','Weekly'].includes(tab);$('monthly').hidden=tab!=='Fees'
  const rows=students.filter(s=>(!$('filter').value||s.status===$('filter').value)&&(!$('group').value||s.batch===$('group').value)&&[s.name,s.email,s.phone,s.program,s.guardian].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))
+ if(['Progress','Weekly'].includes(tab))return sessionRows(rows)
  if(tab==='Payments')return payments(rows)
  $('list').innerHTML=rows.map(s=>{
  const f=fee(s.id),m=marked(s.id)
@@ -200,6 +274,7 @@ $('list').onclick=async e=>{
  const id=e.target.dataset.id
  if(!id)return
  selected=students.find(s=>s.id===id)
+ if(['Progress','Weekly'].includes(tab))return sessionAction(selected,e.target.textContent)
  if(tab==='Students'){
  open(selected.name,'');fields(selected)
  const history=fees.filter(x=>x.student===id).map(x=>'<li>'+esc(x.period.slice(0,7))+' · '+money(x.paid)+' of '+money(x.due)+' paid · '+esc(x.note)+'</li>').join('')
@@ -224,6 +299,7 @@ $('edit').onsubmit=async e=>{
  e.preventDefault();const data=Object.fromEntries(new FormData(e.target))
  try{
  if(!selected)await api('auth/v1/user',data,'PUT')
+ else if(tab==='Progress')await api('rest/v1/progress',{...data,student:selected.id,day:$('day').value})
  else if(tab==='Students')await api('rest/v1/students?id=eq.'+selected.id,details(e.target),'PATCH')
  else{
  if(+data.paid>+data.due){$('error').textContent='Paid amount exceeds the fee charged.';return}
