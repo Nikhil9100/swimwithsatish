@@ -16,11 +16,14 @@ const options=(list,v)=>list.map(i=>'<option '+(i===v?'selected':'')+'>'+i+'</op
 const courses=['Goldfish','Mermaid','Shark','Placement','Online']
 function fields(s={}){
  $('fields').innerHTML=`
+ <h2 class="wide field-title">Swimmer</h2>
  <label>Student’s full name<input required name="name" minlength="2" maxlength="90" value="${esc(s.name)}"></label>
  <label>Age in years<input name="age" type="number" min="4" max="100" required value="${esc(s.age)}"></label>
  <label class="wide" id="parent">Parent or guardian name<input name="guardian" minlength="2" maxlength="90" value="${esc(s.guardian)}"></label>
+ <h2 class="wide field-title">Contact details</h2>
  <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" required placeholder="10 digits or include country code" maxlength="22" value="${esc(s.phone)}"></label>
  <label>Contact email<input name="email" type="email" autocomplete="email" required maxlength="180" value="${esc(s.email)}"></label>
+ <h2 class="wide field-title">Training preferences</h2>
  <label>Programme<select name="program">${options(courses,s.program||'Placement')}</select></label>
  <label>Preferred batch<select name="batch">${options(['Morning','Evening','Online'],s.batch)}</select></label>
  <small class="wide" id="hint"></small>
@@ -96,7 +99,7 @@ if($('signup')){
  fields({program:courses.includes(program)?program:'Placement'})
  $('signup').onsubmit=async e=>{
  e.preventDefault();const form=e.currentTarget,d=details(form)
- form.querySelector('button').disabled=true
+ form.querySelector('button').disabled=true;notice('Submitting registration…',true)
  try{
  const ticket=await api('rest/v1/rpc/enroll',{n:d.name,a:+d.age,g:d.guardian,p:d.phone,e:d.email,c:d.program,b:d.batch,info:d.notes})
  if(ticket){location.assign('/payment/#'+ticket);return}
